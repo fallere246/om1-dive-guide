@@ -362,7 +362,8 @@ footer { padding: 24px 0 40px; color: var(--muted); font-size: .8rem; border-top
 .na { color: var(--danger-line); font-weight: 600; }
 #cam-parts figure { margin: 0; }
 
-.scope { display: inline-block; font-size: .68rem; font-weight: 700; line-height: 1.5; padding: 0 6px; margin-left: 6px; border-radius: 4px; vertical-align: 2px; border: 1px solid currentColor; white-space: nowrap; }
+.scope { display: inline-block; font-size: .72rem; font-weight: 700; line-height: 1.5; padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+th > .scope:first-child { display: table; margin: 0 0 4px; }
 .scope.c1 { color: var(--accent); }
 .scope.all { color: var(--danger-line); }
 .list-sub { margin: 14px 0 4px; font-size: .95rem; }
