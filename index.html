@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#04324d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/style.css?v=9">
+<link rel="stylesheet" href="assets/css/style.css?v=10">
 </head>
 <body>
 
@@ -37,6 +37,7 @@
     <li><a href="#packing">持ち物</a></li>
     <li><a href="#prep">前日準備</a></li>
     <li><a href="#camera">カメラ設定</a></li>
+    <li><a href="#strobe">ストロボ</a></li>
     <li><a href="#setup">セッティング</a></li>
     <li><a href="#leds">ランプ早見表</a></li>
     <li><a href="#controls">操作部</a></li>
@@ -94,6 +95,7 @@
       <p>組み合わせた機材のうち、もっとも浅いハウジング（45m）が全体の上限になります。ポート（60m）やマグニファイヤー（100m）の数字に合わせないこと。</p>
     </div>
     <p class="small">重量の合計（ハウジング＋ポート＋マグニファイヤー）は約 1,585g です。カメラとレンズの重さは含みません。</p>
+    <p class="small">ストロボは INON Z-360 を2灯使います（<a href="#strobe">ストロボ</a>）。Z-360 の耐圧水深は 100m です。</p>
   </div>
 </section>
 
@@ -139,17 +141,41 @@
       </ul>
     </div>
   </div>
-  <p><button class="btn" type="button" data-reset="pack pack2 pack3">持ち物チェックをリセット</button></p>
+  <div class="card" data-checklist="pack4">
+    <div class="list-head"><h3>ストロボ（INON Z-360 ×2）</h3><span class="progress"></span></div>
+    <ul class="checklist">
+      <li><label><input type="checkbox" data-key="pack-z360"><span>Z-360 本体 ×2</span></label></li>
+      <li><label><input type="checkbox" data-key="pack-zbatt"><span>単三電池 8本（2灯×4本）＋予備 8本<span class="why">推奨は eneloop／eneloop pro。1灯に入れる4本は同じ種類・銘柄・容量・充電状態にそろえる（Z-360 説明書 p.15）</span></span></label></li>
+      <li><label><input type="checkbox" data-key="pack-zcharger"><span>電池の充電器</span></label></li>
+      <li><label><input type="checkbox" data-key="pack-zfiber"><span>光ファイバーケーブル ×2（1灯に1本）</span></label></li>
+      <li><label><input type="checkbox" data-key="pack-zarm"><span>アーム・クランプ・取り付けベース<span class="why">Z-360 側は M6 のネジ穴に、ダイレクトベースIII や ZアダプターMV などを付けます（p.17）</span></span></label></li>
+      <li><label><input type="checkbox" data-key="pack-zcap"><span>センサー用ゴムキャップ ×2<span class="why">ケーブルを外しているときは必ず付けておく（勝手に光るのを防ぐ）</span></span></label></li>
+      <li><label><input type="checkbox" data-key="pack-zgrease"><span>イノングリス（付属）<span class="why">他社のグリスは使わない（p.7）</span></span></label></li>
+      <li><label><input type="checkbox" data-key="pack-zfilter"><span>ストロボドームフィルター SOFT（使う日だけ）<span class="why">付けると光量が約0.3段下がる。ふだんは外して使う（p.26）</span></span></label></li>
+    </ul>
+  </div>
+  <p><button class="btn" type="button" data-reset="pack pack2 pack3 pack4">持ち物チェックをリセット</button></p>
 
   <div class="callout note">
     <span class="label">飛行機で移動するとき</span>
     <p>本体のOリングを外しておくのがおすすめです。気圧の変化でハウジングが開かなくなることがあり、無理に開けると本体の破損やケガにつながります。</p>
+    <p>Z-360 は、外より中の気圧が高い状態に耐えられません。飛行機に乗るときや峠を越えるときは、<strong>バッテリーボックス外蓋を外しておきます</strong>（Z-360 説明書 p.4）。電池も抜いて運びます。</p>
   </div>
 </section>
 
 <!-- ========== 3. 前日準備 ========== -->
 <section id="prep">
   <div class="sec-head"><span class="no">3</span><h2>前日までの準備</h2></div>
+
+  <div class="card">
+    <h3>Z-360 の電池と O リング</h3>
+    <ol>
+      <li>単三電池を 8本（2灯分）充電する。予備も充電しておく。</li>
+      <li>バッテリーボックスの O リングを点検する。ねじれ・傷・ひび・髪の毛や砂がないかを見て、イノングリスを薄く塗る（Z-360 説明書 p.6〜8）。</li>
+      <li>電池は前日には入れず、現地で入れる。ふだんは電池を抜いて保管する（p.4、p.29）。</li>
+    </ol>
+    <p class="small">電源を入れてから青ランプが点くまでに eneloop で 8秒以上（アルカリ電池で 15秒以上）かかる、またはランプが赤になるときは電池の残りが少ないサインです（p.14）。</p>
+  </div>
 
   <div class="card">
     <h3>マルチファンクションユニット（MFU）を充電する</h3>
@@ -346,7 +372,7 @@
       </table>
     </div>
     <ul>
-      <li><strong>RCモード対応の水中ストロボなら</strong>、<span class="path-inline">静止画1 › 6. フラッシュ › RCモード撮影（p.184）</span> <span class="scope c1">C1 に保存</span> を <b>On</b> にします。OK ボタンで RC 用のスーパーコンパネが出て、グループごとの調光モードや発光量を設定できます（p.472〜473）。ストロボ側も RC モードにして、チャンネルをカメラと合わせます。</li>
+      <li><strong>Z-360 を RC モードで使うなら</strong>、<span class="path-inline">静止画1 › 6. フラッシュ › RCモード撮影（p.184）</span> <span class="scope c1">C1 に保存</span> を <b>On</b> にします。OK ボタンで RC 用のスーパーコンパネが出て、グループごとの調光モードや発光量を設定できます（p.472〜473）。Z-360 側の設定とモードの選び方は <a href="#strobe">ストロボ</a> にまとめています。</li>
       <li><strong>ワイヤレスRCフラッシュは低振動撮影と一緒に使えません</strong>（p.474）。RCモードで使うときは、ドライブを低振動撮影以外にします。</li>
       <li>被写体が近いと、発光量を最小にしても明るすぎることがあります。A か M モードで絞りを絞るか、ISO 感度を下げます（p.181）。</li>
       <li>静音撮影でストロボを光らせるには、<span class="path-inline">静止画1 › 7. ドライブモード › 静音撮影設定</span> <span class="scope c1">C1 に保存</span> の［フラッシュ］を［許可］にしておきます（p.191、p.196）。</li>
@@ -446,9 +472,147 @@
   </div>
 </section>
 
+<!-- ========== 4b. ストロボ ========== -->
+<section id="strobe">
+  <div class="sec-head"><span class="no">5</span><h2>ストロボ（INON Z-360 ×2）</h2></div>
+  <p class="lead">ハウジングのフラッシュトリガーから光ファイバーケーブルで 2灯を光らせます。ストロボ側の操作と注意は <a href="#src-z360">Z-360 使用説明書（Ver.1.0.0、2026年11月）</a>によるものです。</p>
+
+  <div class="card">
+    <h3>各部の名称と主な仕様</h3>
+    <div class="grid two">
+      <figure><div class="img"><img class="zoomable" src="assets/img/manual/z360-parts.jpg" alt="Z-360 の各部名称" loading="lazy" width="826" height="1094"></div>
+      <figcaption>出典：<a href="#src-z360">Z-360 説明書</a> p.9</figcaption></figure>
+      <div class="table-scroll">
+        <table>
+          <tbody>
+            <tr><th>ガイドナンバー</th><td>36（陸上・ISO100・m、フィルターなし）</td></tr>
+            <tr><th>発光量</th><td>Full〜-10 の 11段階（1段刻み）</td></tr>
+            <tr><th>照射角</th><td>110°×110°（水中）</td></tr>
+            <tr><th>色温度</th><td>約5500K（フィルター SOFT 付きで約5400K）</td></tr>
+            <tr><th>フォーカスライト</th><td>白 240lm／赤／モデリングフラッシュ、照射角 30°</td></tr>
+            <tr><th>チャージ時間</th><td>発光OK まで約1.2秒、チャージOK まで約2.1秒（eneloop）</td></tr>
+            <tr><th>発光回数</th><td>約191回（eneloop）／約239回（eneloop pro）／約113回（アルカリ）</td></tr>
+            <tr><th>電池</th><td>単三 4本</td></tr>
+            <tr><th>重さ</th><td>水中 約41g、陸上 835g（電池・ライトカッター込み）</td></tr>
+            <tr><th>耐圧水深</th><td>100m</td></tr>
+            <tr><th>使える水温</th><td>0〜30℃</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="small">仕様は p.33〜34。発光回数は Full 発光を30秒おきにした場合の INON 社内の参考値です。</p>
+  </div>
+
+  <div class="card">
+    <h3>モードの選び方</h3>
+    <p>Z-360 のモードダイヤル（電源も兼ねる）で選びます。OFF から回すときは、ロック解除ボタンを押しながら回します（p.10）。</p>
+    <div class="table-scroll">
+      <table class="settings">
+        <thead><tr><th>Z-360 のモード</th><th>カメラ側の設定</th><th>この機材で</th></tr></thead>
+        <tbody>
+          <tr><th>RC<span class="path">OM SYSTEM のワイヤレスRC フラッシュシステムで自動調光（p.21）</span></th><td>RCモード撮影 <b>On</b>。RC 用スーパーコンパネで、グループごとの調光モード（TTL など）と発光量補正を決める（OM-1 説明書 p.184、p.472〜473）</td><td><span class="tag rec">おすすめ</span>販売元は、UH-OM1 II が OM SYSTEM のワイヤレスRC フラッシュシステムに対応し、RC モードのある水中ストロボと組み合わせられると案内しています（<a href="#src-housing">製品ページ</a>）。自動調光の結果をカメラの発光量補正で調節できるので、水中でストロボに手を伸ばさずに明るさを変えられます。</td></tr>
+          <tr><th>M1／M2<span class="path">マニュアル発光（p.24）</span></th><td>RCモード撮影 <b>Off</b>、フラッシュ発光モード <b>発光</b>（OM-1 説明書 p.178）</td><td>光量を Z-360 のダイヤルで Full〜-10 に決める。カメラがプレ発光するなら M2、しないなら M1。このハウジングのトリガーがプレ発光を送るかは資料にないので、陸上で試して決める（下の「確かめること」）。</td></tr>
+          <tr><th>S-TTL<span class="path">プレ発光を使った自動調光（p.20）</span></th><td>RCモード撮影 <b>Off</b>、フラッシュ発光モード <b>発光</b></td><td>プレ発光が届かないと自動調光できない（p.10）。この組み合わせで使えるかは未確認。</td></tr>
+          <tr><th>C-TTL</th><td>—</td><td>INON のハウジング（X-2）の TTL コンバーター用（p.23）。<b>使わない</b>。</td></tr>
+          <tr><th>TEST</th><td>—</td><td>フォーカスライトボタンを押すと、ダイヤルの光量でテスト発光する（p.12）。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout warn">
+      <span class="label">陸上で確かめること</span>
+      <ul>
+        <li><b>RC</b>：Z-360 が RC のグループ・チャンネルのどれで動くかは、Z-360 の説明書に書かれていません。まずはカメラ側を初期設定のまま（Ch1）、グループ A を TTL にして光るか試します（このページの推定）。カメラ側が RC になっていないと Z-360 は光らず、LED が赤く点きます（p.21）。</li>
+        <li><b>M1／M2</b>：M1 で撮って、いつも Full で光る、または弱くしか光らないときは、プレ発光の有無が合っていません。M2 に切り換えて比べます（p.30）。</li>
+        <li><b>S-TTL</b>：弱くしか光らない、いつも Full で光るときは、この組み合わせでは使えないと考えて RC か M にします（p.30）。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>光量の調節（コントロールダイヤル）</h3>
+    <div class="table-scroll">
+      <table class="settings">
+        <thead><tr><th>モード</th><th>ダイヤルの目盛り</th><th>働き</th></tr></thead>
+        <tbody>
+          <tr><th>RC／S-TTL</th><td>外側の<b>赤い目盛り</b>（−・±0・＋）</td><td>自動調光の結果を 11段階で明るく／暗く微調節する。基本は ±0（12時の位置）にしておく（p.11、p.20〜21）。</td></tr>
+          <tr><th>M1／M2／TEST</th><td>内側の<b>黒い目盛り</b>（Full〜-10）</td><td>発光量そのものを決める。時計回りで明るく、反時計回りで暗くなる（p.11、p.24）。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>目盛り</th><th>Full</th><th>-1</th><th>-2</th><th>-3</th><th>-4</th><th>-5</th><th>-6</th><th>-7</th><th>-8</th><th>-9</th><th>-10</th></tr></thead>
+        <tbody><tr><th>光量</th><td>1/1</td><td>1/2</td><td>1/4</td><td>1/8</td><td>1/16</td><td>1/32</td><td>1/64</td><td>1/128</td><td>1/256</td><td>1/512</td><td>1/1024</td></tr>
+        <tr><th>GN</th><td>36</td><td>25</td><td>18</td><td>12</td><td>9</td><td>6.3</td><td>4.5</td><td>3.1</td><td>2.2</td><td>1.5</td><td>1.1</td></tr></tbody>
+      </table>
+    </div>
+    <p class="small">いちばん暗くしても明るすぎるときは、絞る・ストロボを被写体から離す・ISO を下げる。全体が青っぽいときは、シャッター速度を上げるか ISO を下げる（p.22）。</p>
+  </div>
+
+  <div class="card">
+    <h3>フォーカスライト</h3>
+    <ul>
+      <li>フォーカスライトボタンを押して離すと点灯、もう一度押すと消灯（p.11）。</li>
+      <li>点灯中に<b>長押し</b>すると、<b>白 → 赤 → モデリングフラッシュ</b>の順に切り換わる。次に点けると直前のモードで点く。</li>
+      <li>赤いライトは生き物が気づきにくい。逃げやすい被写体のマクロに向く（p.11）。</li>
+      <li>ストロボが光る瞬間は自動で消え、そのあと点き直す。</li>
+      <li>モデリングフラッシュは 5分以内で一度止める（p.12）。</li>
+      <li>何も操作せず撮影もしないまま 40分たつと、自動で消える（省電力待機）。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>連続発光の制限</h3>
+    <p>守らないと内部が熱くなって故障の原因になります（p.18）。マクロで Full 近くを連写するときは特に注意します。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>発光量</th><th>30秒以内の連続発光</th><th>合計の発光回数ごと</th></tr></thead>
+        <tbody>
+          <tr><th>Full〜-2</th><td><b class="num">10回</b>で 5分以上休む</td><td><b class="num">50回</b>ごとに 10分以上 OFF</td></tr>
+          <tr><th>-3〜-4</th><td><b class="num">30回</b>で 5分以上休む</td><td><b class="num">100回</b>ごとに 10分以上 OFF</td></tr>
+          <tr><th>-5〜-10</th><td><b class="num">50回</b>で 5分以上休む</td><td><b class="num">150回</b>ごとに 10分以上 OFF</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">自動調光（RC／S-TTL）でも、実際に光った量に合わせて同じように休ませます。LED の赤が素早く点滅したら過熱で発光が制限されています。数分待ちます（p.13）。</p>
+    <div class="callout danger">
+      <span class="label">陸上では電源を入れない</span>
+      <p>使う前のテスト以外は陸上で電源を入れません。テストでも、<b>30秒より短い間隔で光らせない</b>、フォーカスライトを<b>5分を超えて点けっぱなしにしない</b>（p.3）。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>つなぎ方</h3>
+    <ol>
+      <li>Z-360 のモードダイヤルを <b>OFF</b> にする。</li>
+      <li>スレーブセンサーのセンサー用ゴムキャップを外す。</li>
+      <li>光ファイバーケーブルのセンサープラグをスレーブセンサーにねじ込む。まっすぐ入れて、軽く止まったところでやめる（p.18）。</li>
+      <li>ケーブルのもう一方をハウジングの光ファイバーソケットに差す。ソケットは 2つあるので、1灯に 1つずつ使う（ハウジング説明書 p.15）。</li>
+    </ol>
+    <div class="callout note">
+      <span class="label">ケーブルの組み合わせ</span>
+      <p>ハウジングの説明書が推奨するケーブルは SEA&amp;SEA 光ファイバーケーブルII です（<a href="#src-manual">ハウジング説明書</a> p.15）。Z-360 の説明書は INON の光Dケーブルでつなぐ前提で書かれています。ハウジング側とストロボ側の両方にきちんと差せる組み合わせかは、購入店で確かめてください。</p>
+    </div>
+    <p class="small">ケーブルを付けていないときは、スレーブセンサーに必ずゴムキャップを付けておきます。外れていると、ほかの光に反応して勝手に光ることがあります（p.15）。</p>
+  </div>
+
+  <div class="card">
+    <h3>扱いの注意</h3>
+    <ul>
+      <li>ストロボを持ったまま水に飛び込まない。ボートの上では、ぶつけたり激しく揺らしたりしない。特に、出っ張っている調光センサーに強い衝撃を与えない（p.4）。</li>
+      <li><b>砂の上に置かない</b>。フォーカスライトボタンの磁石に砂鉄が付いて、ボタンが動かなくなる（p.4）。</li>
+      <li>直射日光の当たるデッキや車の中など、熱くなる場所に置かない（p.4）。</li>
+      <li>電源を入れたまま放置しない。何も操作しないまま 40分たつと、赤ランプがゆっくり点滅して切り忘れを知らせる（p.14）。</li>
+      <li>チャージOK は充電が約80%の段階で出る。Full 近くで光らせるときは、チャージOK のあとさらに 1〜数秒待つ（p.14）。</li>
+      <li>水しぶきのかかる場所では電池を交換しない。濡れているときは真水で洗って拭き、外蓋を下に向けて開ける（p.14）。</li>
+      <li>ストロボライトカッター（光の一部をさえぎる部品）は、基本的に付けたまま使う（p.25）。</li>
+    </ul>
+  </div>
+</section>
+
 <!-- ========== 5. セッティング ========== -->
 <section id="setup">
-  <div class="sec-head"><span class="no">5</span><h2>セッティング手順</h2></div>
+  <div class="sec-head"><span class="no">6</span><h2>セッティング手順</h2></div>
   <p class="lead">当日、カメラをハウジングに入れて水に入るまでの流れ。各ステップの「済」にチェックすると進み具合が残ります。</p>
   <div class="callout warn">
     <span class="label">場所を選ぶ</span>
@@ -632,6 +796,15 @@
       </div>
     </li>
     <li>
+      <div class="step-title"><h3>Z-360 をつないで試し撮り</h3><label class="done-toggle"><input type="checkbox" data-key="s-strobe">済</label></div>
+      <ul>
+        <li>アームに Z-360 を付け、<a href="#strobe">つなぎ方</a>に従って光ファイバーケーブルでハウジングとつなぐ。</li>
+        <li>電池を入れて外蓋を閉め、O リングが溝から飛び出していないか、全周で均一につぶれているかを見る（Z-360 説明書 p.16）。</li>
+        <li>モードダイヤルを使うモード（RC など）にし、LED が青になるのを確かめる。</li>
+        <li>カメラで 1枚撮り、2灯とも光るか確かめる。陸上では 30秒以上あけて光らせる。</li>
+      </ul>
+    </li>
+    <li>
       <div class="step-title"><h3>水に沈めて最終チェック</h3><label class="done-toggle"><input type="checkbox" data-key="s-dunk">済</label></div>
       <ol>
         <li>水を張ったカメラ洗い桶（なければ水面）に、ハウジングを<strong>水平にしてゆっくり</strong>沈める。</li>
@@ -657,8 +830,8 @@
 
 <!-- ========== 5. LED ========== -->
 <section id="leds">
-  <div class="sec-head"><span class="no">6</span><h2>インジケーター早見表</h2></div>
-  <p class="lead">MFUのランプの点き方を再現しています。点滅の速さは説明書の記載（1回/秒、4回/秒）に合わせ、記載がないものは見分けやすい速さにしてあります。</p>
+  <div class="sec-head"><span class="no">7</span><h2>インジケーター早見表</h2></div>
+  <p class="lead">MFU と Z-360 のランプの点き方を再現しています。点滅の速さは説明書の記載（1回/秒、4回/秒）に合わせ、記載がないものは見分けやすい速さにしてあります。</p>
   <p><button class="btn" type="button" id="ledPause">点滅を止める</button></p>
 
   <div class="card" id="led-vacuum">
@@ -681,6 +854,27 @@
       </table>
     </div>
     <p class="small">スタンバイ時の色は説明書に記載がないため、ここでは青で表示しています。</p>
+  </div>
+
+  <div class="card" id="led-z360">
+    <h3>Z-360（ストロボ）の LED ランプ</h3>
+    <div class="table-scroll">
+      <table class="led-table">
+        <thead><tr><th>ランプ</th><th>状態</th><th>音・やること</th></tr></thead>
+        <tbody>
+          <tr class="row-ok"><td><div class="led-cell"><span class="led blue blink-1hz"></span><span class="led-name">青 点滅<span class="led-pattern">0.5秒点灯・0.5秒消灯</span></span></div></td><td>発光OK</td><td>「ピ」</td></tr>
+          <tr class="row-ok"><td><div class="led-cell"><span class="led blue"></span><span class="led-name">青 点灯</span></div></td><td>チャージOK</td><td>「ピピ」</td></tr>
+          <tr><td><div class="led-cell"><span class="led red blink-1hz"></span><span class="led-name">赤 点滅<span class="led-pattern">0.5秒点灯・0.5秒消灯</span></span></div></td><td>発光OK（電池が減っている）</td><td>「ピ」。早めに電池を替える</td></tr>
+          <tr><td><div class="led-cell"><span class="led red"></span><span class="led-name">赤 点灯</span></div></td><td>チャージOK（電池が減っている）</td><td>「ピピ」。早めに電池を替える</td></tr>
+          <tr class="row-ok"><td><div class="led-cell"><span class="led green"></span><span class="led-name">緑 点灯</span></div></td><td>調光完了（M モード以外）</td><td>—</td></tr>
+          <tr><td><div class="led-cell"><span class="led red"></span><span class="led-name">赤 点灯<span class="led-pattern">1秒</span></span></div></td><td>Full で発光した</td><td>「ピーー」。暗すぎないか確かめる</td></tr>
+          <tr class="row-ng"><td><div class="led-cell"><span class="led red"></span><span class="led-name">赤 点灯<span class="led-pattern">0.5秒</span></span></div></td><td>設定・状態エラー</td><td>RC モードならカメラ側が RC になっているか確かめる</td></tr>
+          <tr class="row-ng"><td><div class="led-cell"><span class="led red blink-mid"></span><span class="led-name">赤 素早く点滅<span class="led-pattern">0.25秒点灯・0.25秒消灯</span></span></div></td><td>過熱待機（発光を制限中）</td><td>数分待つ。ライトは点けられる</td></tr>
+          <tr><td><div class="led-cell"><span class="led red blink-3s"></span><span class="led-name">赤 ゆっくり点滅<span class="led-pattern">1.5秒点灯・1.5秒消灯</span></span></div></td><td>切り忘れ警告（40分操作なし）</td><td>モードダイヤルを OFF にする</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">出典：<a href="#src-z360">Z-360 説明書</a> p.13〜14。「赤 点灯」は3つの状態で出るので、点いている長さと音で見分けます。</p>
   </div>
 
   <div class="card" id="led-charge">
@@ -709,7 +903,7 @@
 
 <!-- ========== 6. 操作部 ========== -->
 <section id="controls">
-  <div class="sec-head"><span class="no">7</span><h2>操作部の配置</h2></div>
+  <div class="sec-head"><span class="no">8</span><h2>操作部の配置</h2></div>
 
   <div class="card">
     <h3>持ち方</h3>
@@ -840,7 +1034,7 @@
 
 <!-- ========== 7. 水中の注意 ========== -->
 <section id="dive">
-  <div class="sec-head"><span class="no">8</span><h2>エントリー・水中での注意</h2></div>
+  <div class="sec-head"><span class="no">9</span><h2>エントリー・水中での注意</h2></div>
   <div class="callout danger">
     <span class="label">安全第一</span>
     <p>撮影に夢中になると、重大な潜水事故につながりかねません。水深と潜水時間に十分注意してください。</p>
@@ -871,7 +1065,7 @@
 
 <!-- ========== 8. ダイビング後 ========== -->
 <section id="after">
-  <div class="sec-head"><span class="no">9</span><h2>ダイビング後</h2></div>
+  <div class="sec-head"><span class="no">10</span><h2>ダイビング後</h2></div>
 
   <div class="card">
     <h3>ハウジングの開け方</h3>
@@ -937,6 +1131,24 @@
   </div>
 
   <div class="card">
+    <h3>Z-360 の手入れ</h3>
+    <ol>
+      <li>使ったままの状態（電池も入れたまま、蓋も閉めたまま）で、0〜30℃の真水に<b>数時間</b>浸けて塩を抜く。</li>
+      <li>浸けている間に、ダイヤルやボタンをゆっくり動かして、すき間の砂や塩を流す。</li>
+      <li>エアガンなどで水滴を飛ばし、直射日光の当たらない風通しのよい場所で乾かす。<b>火や熱を当てない</b>。</li>
+      <li>ある程度乾いたら、外蓋と内蓋を外して電池を出す。蓋は開けたままにして、中まで乾かす。すき間の水が乾き切るまで数日かかる。</li>
+      <li>完全に乾いたら、O リングを点検してイノングリスを塗る。</li>
+    </ol>
+    <ul>
+      <li>保管するときは<b>電池を抜く</b>。バッテリーボックスに乾燥剤を入れておくとよい。</li>
+      <li>長く使わないときは、月に1回くらい電池を入れてテスト発光する。</li>
+      <li>1年ごとのオーバーホール（有償）がおすすめ。</li>
+      <li>フォーカスライトボタンに砂鉄が付いたら、ボタンを動かさずにエアガンで吹き飛ばす。</li>
+    </ul>
+    <p class="small">出典：<a href="#src-z360">Z-360 説明書</a> p.27〜29</p>
+  </div>
+
+  <div class="card">
     <h3>帰宅後・保管</h3>
     <ul>
       <li>現地の塩抜きだけで終わらせず、<strong>帰宅後にも必ず</strong>手入れをする。</li>
@@ -951,7 +1163,7 @@
 
 <!-- ========== 9. トラブル ========== -->
 <section id="trouble">
-  <div class="sec-head"><span class="no">10</span><h2>トラブルのとき</h2></div>
+  <div class="sec-head"><span class="no">11</span><h2>トラブルのとき</h2></div>
   <div class="card">
     <h3><span class="led red" style="display:inline-block;width:14px;height:14px;vertical-align:-1px"></span> 赤点灯＋ブザー（浸水を検出）</h3>
     <ul>
@@ -980,6 +1192,15 @@
     <ul>
       <li>カメラのコントロールパネルのフラッシュマークが灰色なら、ホットシューコネクターがつながっていません。つなぎ直します。</li>
       <li>MFUの電源が入っているか、充電が残っているか（青の高速点滅は要充電）を確かめます。</li>
+      <li>光ファイバーケーブルが奥まで差さっているか、切れたり端が汚れたりしていないかを見ます（Z-360 説明書 p.30）。</li>
+      <li>Z-360 を RC モードで使っているなら、カメラの RCモード撮影が On か確かめます。Off だと光らず、LED が赤く点きます（p.21、p.31）。</li>
+      <li>LED が赤く素早く点滅していたら過熱です。数分待ちます（p.13）。</li>
+    </ul>
+    <h4>いつも Full で光る／弱くしか光らない</h4>
+    <ul>
+      <li>M1／M2 で起きるなら、プレ発光の有無とモードが合っていません。M1 と M2 を切り換えます（p.30）。</li>
+      <li>RC モードでいつも Full になるなら、Z-360 の光がハウジング側のケーブルの端に入っているかもしれません。ストロボの向きや位置を変えます（p.31）。</li>
+      <li>S-TTL で起きるなら、この組み合わせでは S-TTL が働いていない可能性があります。RC か M にします。</li>
     </ul>
   </div>
 </section>
@@ -988,13 +1209,14 @@
 <section id="sources">
   <div class="sec-head"><span class="no">i</span><h2>出典</h2></div>
   <div class="card sources">
-    <p>このページの内容は、以下の株式会社フィッシュアイ（AOI 製品の国内販売元）の公開資料と OM-1 Mark II の取扱説明書をもとに個人用にまとめたものです。製品写真と取扱説明書の図版の著作権は株式会社フィッシュアイと各権利者に帰属します。正確な情報は必ず原典を確認してください。</p>
+    <p>このページの内容は、以下の株式会社フィッシュアイ（AOI 製品の国内販売元）の公開資料、OM-1 Mark II の取扱説明書、INON Z-360 の使用説明書をもとに個人用にまとめたものです。製品写真と取扱説明書の図版の著作権は株式会社フィッシュアイ、OMデジタルソリューションズ株式会社、株式会社イノンと各権利者に帰属します。正確な情報は必ず原典を確認してください。</p>
     <ul>
       <li id="src-manual">UH-OM1 II 取扱説明書（20240802 版）<br><a href="https://www.fisheye-jp.com/_userdata/10561_UH-OM1ii.pdf">https://www.fisheye-jp.com/_userdata/10561_UH-OM1ii.pdf</a></li>
       <li id="src-housing">UH-OM1 II OM SYSTEM OM1/OM1 Mark II 製品ページ<br><a href="https://www.fisheye-jp.com/products/uh-om1ii.html">https://www.fisheye-jp.com/products/uh-om1ii.html</a></li>
       <li id="src-flp09">FLP-09 PENマウントフラットポート 製品ページ／取付方法（202504 版）<br><a href="https://www.fisheye-jp.com/products/flp-09.html">https://www.fisheye-jp.com/products/flp-09.html</a><br><a href="https://www.fisheye-jp.com/_userdata/21558_FLP-09_Installation.pdf">https://www.fisheye-jp.com/_userdata/21558_FLP-09_Installation.pdf</a></li>
       <li id="src-umg">UMG-01 マグニファイヤー 製品ページ／調整方法（20230609 版）<br><a href="https://www.fisheye-jp.com/products/umg_01.html">https://www.fisheye-jp.com/products/umg_01.html</a><br><a href="https://www.fisheye-jp.com/_userdata/21352_aoi_UMG_webA5.pdf">https://www.fisheye-jp.com/_userdata/21352_aoi_UMG_webA5.pdf</a></li>
       <li id="src-om1">OM SYSTEM OM-1 Mark II 取扱説明書（v1.2、OMデジタルソリューションズ）<br><a href="https://download.omsystem.com/pages/inst/om1m2/manual_om1m2_v1.2_JPN.pdf">https://download.omsystem.com/pages/inst/om1m2/manual_om1m2_v1.2_JPN.pdf</a><br><span class="small">「カメラ設定」セクションのページ番号はこの説明書のもの。カメラ各部の図は p.24〜25 から切り出して転載。</span></li>
+      <li id="src-z360">INON Z-360 使用説明書（Ver.1.0.0、2026年11月、株式会社イノン）／製品ページ<br><a href="https://www.inon.co.jp/pdf-dl/_userdata/manual/00_strobe/0005_manual_z-360.pdf">https://www.inon.co.jp/pdf-dl/_userdata/manual/00_strobe/0005_manual_z-360.pdf</a><br><a href="https://www.inon.co.jp/products/strobe/z360/index.html">https://www.inon.co.jp/products/strobe/z360/index.html</a><br><span class="small">「ストロボ」セクションのページ番号は説明書の下に印刷されたページ番号。各部の名称の図は p.9 から切り出して転載。</span></li>
     </ul>
     <p class="small">ランプの点滅表示、手順のステップ、表、持ち方の図は、上の資料の記述をもとに HTML／CSS で作り直したものです。「補足」と書いた箇所は資料にない推測を含みます。</p>
   </div>
@@ -1011,6 +1233,6 @@
 <button class="to-top" type="button" aria-label="ページの先頭へ" id="toTop">↑</button>
 <dialog class="lightbox" id="lightbox"><button type="button" aria-label="閉じる">✕</button><img alt=""></dialog>
 
-<script src="assets/js/app.js?v=9"></script>
+<script src="assets/js/app.js?v=10"></script>
 </body>
 </html>

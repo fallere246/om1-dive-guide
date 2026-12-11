@@ -300,6 +300,7 @@ ol.steps > li.done::before { content: "✓"; background: var(--ok); }
 .blink-mid   { animation: blink .5s steps(1, end) infinite; }
 .blink-slow  { animation: blink 1.6s steps(1, end) infinite; }
 .blink-5s    { animation: blink5 5s steps(1, end) infinite; }
+.blink-3s    { animation: blink 3s steps(1, end) infinite; }
 .alt-yr      { animation: alt-yr .6s steps(1, end) infinite; }
 .alt-rb      { animation: alt-rb .6s steps(1, end) infinite; }
 @keyframes blink { 0% { opacity: 1; } 50% { opacity: .12; box-shadow: none; } }
@@ -313,7 +314,7 @@ ol.steps > li.done::before { content: "✓"; background: var(--ok); }
 tr.row-ok td { background: color-mix(in srgb, var(--ok) 10%, var(--surface)); }
 tr.row-ng td { background: var(--danger-bg); }
 @media (prefers-reduced-motion: reduce) {
-  .blink-4hz, .blink-1hz, .blink-mid, .blink-slow, .blink-5s, .alt-yr, .alt-rb, .buzz { animation-duration: 3s; }
+  .blink-4hz, .blink-1hz, .blink-mid, .blink-slow, .blink-5s, .blink-3s, .alt-yr, .alt-rb, .buzz { animation-duration: 3s; }
 }
 .led-pause .led, .led-pause .buzz { animation-play-state: paused; }
 

@@ -1,5 +1,5 @@
 // アセットを変更したら VERSION を上げる（古いキャッシュを捨てるため）
-const VERSION = 'v9';
+const VERSION = 'v10';
 const ASSETS = [
   './', 'index.html', 'manifest.webmanifest', 'assets/css/style.css', 'assets/js/app.js',
   'assets/img/icon.svg',
@@ -17,6 +17,7 @@ const ASSETS = [
   'assets/img/manual/parts-back.png',
   'assets/img/manual/om1-front.png',
   'assets/img/manual/om1-back.png',
+  'assets/img/manual/z360-parts.jpg',
   'assets/img/manual/parts-front.png',
   'assets/img/manual/parts-inside.png',
   'assets/img/manual/parts-top.png',
